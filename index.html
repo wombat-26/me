@@ -15,6 +15,7 @@
     <meta name="twitter:title" content="Matthias Eckardt - Senior Technical Writer | CV">
     <meta name="twitter:description" content="Senior Technical Writer mit über 11 Jahren Erfahrung in produktbezogener Dokumentation, Knowledge Bases und Enablement. München, Deutschland.">
     <title>Matthias Eckardt - Senior Technical Writer | CV</title>
+    <link rel="stylesheet" href="site-nav.css">
     <style>
         @import url('fonts/fonts.css');
         
@@ -808,8 +809,6 @@
             "addressLocality": "München",
             "addressCountry": "Deutschland"
         },
-        "email": "meckardt@me.com",
-        "telephone": "+49 170 8052141",
         "knowsAbout": [
             "Technical Writing",
             "API Documentation", 
@@ -869,6 +868,17 @@
     </script>
 </head>
 <body>
+    <header class="site-nav">
+        <div class="site-nav-row">
+            <a class="site-name" href="/de/">Matthias Eckardt</a>
+            <nav aria-label="Hauptnavigation">
+                <a href="/de/#projects">Projekte</a>
+                <a href="/de/#contact">Kontakt</a>
+                <a href="/me/" aria-current="page">Lebenslauf</a>
+                <a href="/me/cv-english.html" lang="en" hreflang="en">English</a>
+            </nav>
+        </div>
+    </header>
     <div class="container">
         <!-- Header -->
         <div class="header">
@@ -883,11 +893,11 @@
                     </div>
                     <div class="contact-item">
                         <svg class="icon" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-                        +49 170 8052141
+                        <span data-contact="0 32 20 14 30 33 33 18 27 36 40 36 38 44 40"></span><noscript>Nur mit JavaScript sichtbar</noscript>
                     </div>
                     <div class="contact-item">
                         <svg class="icon" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-                        <a href="mailto:meckardt@me.com">meckardt@me.com</a>
+                        <a data-contact="70 79 74 67 78 94 85 102 115 79 88 16 84 81 84"></a><noscript>Nur mit JavaScript sichtbar</noscript>
                     </div>
                     <div class="contact-item">
                         <svg class="icon" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
@@ -1198,5 +1208,6 @@
             </div>
         </div>
     </div>
+    <script src="contact.js"></script>
 </body>
 </html>

@@ -1,0 +1,93 @@
+/* Hauptnavigation der Projekt-Website (wombat-26.github.io) auf den Lebenslauf-Seiten. Aussehen wie dort, siehe globals.css im Repository der Website. */
+
+@font-face {
+  font-family: 'Chakra Petch';
+  font-weight: 600;
+  font-display: swap;
+  src: url('fonts/chakra-petch-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-weight: 500;
+  font-display: swap;
+  src: url('fonts/ibm-plex-sans-latin-500-normal.woff2') format('woff2');
+}
+
+.site-nav {
+  --gutter: clamp(20px, 4.5vw, 64px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  /* Hebt den Innenabstand von body auf, damit die Leiste von Rand zu Rand reicht */
+  margin: -20px -20px 20px;
+  border-bottom: 1px solid oklch(30% 0.1 260 / 0.26);
+  background: #f0eee9;
+  font: 500 16px / 1.6 'IBM Plex Sans', ui-sans-serif, sans-serif;
+}
+
+.site-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: 1440px;
+  min-height: 64px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.site-nav a {
+  color: oklch(27% 0.1 260);
+  text-decoration: underline transparent;
+  text-underline-offset: 6px;
+  transition: text-decoration-color 120ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.site-nav nav {
+  display: flex;
+  gap: 24px;
+}
+
+.site-nav nav a {
+  padding-block: 12px;
+}
+
+.site-nav nav a:is(:hover, [aria-current]) {
+  text-decoration-color: currentColor;
+}
+
+.site-nav a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.site-nav .site-name {
+  font: 600 18px / 1.6 'Chakra Petch', ui-sans-serif, sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Auf dem Handy zweizeilig; dort scrollt die Leiste mit, sonst nähme sie zu viel Platz weg. */
+@media (max-width: 40rem) {
+  .site-nav {
+    position: static;
+  }
+
+  .site-nav-row {
+    flex-wrap: wrap;
+    gap: 0 24px;
+    padding-block: 8px;
+  }
+
+  .site-nav nav {
+    flex-wrap: wrap;
+    column-gap: 20px;
+  }
+}
+
+@media print {
+  .site-nav {
+    display: none !important;
+  }
+}
