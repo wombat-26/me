@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Matthias Eckardt - Technical Writer Portfolio</title>
+    <link rel="stylesheet" href="site-nav.css">
     <style>
         /* Import fonts */
         @import url('fonts/fonts.css');
@@ -21,14 +22,17 @@
             font-size: 10pt;
             line-height: 1.6;
             color: #e0e0e0;
-            max-width: 1000px;
-            margin: 0 auto;
             padding: 20px;
             background-color: #121212;
         }
         
+        .page {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+        
         /* Header section */
-        header {
+        .page > header {
             text-align: center;
             margin-bottom: 30px;
             border-bottom: 2px solid #58a6ff;
@@ -147,6 +151,18 @@
     </style>
 </head>
 <body>
+    <header class="site-nav">
+        <div class="site-nav-row">
+            <a class="site-name" href="/">Matthias Eckardt</a>
+            <nav aria-label="Main">
+                <a href="/#projects">Projects</a>
+                <a href="/#contact">Contact</a>
+                <a href="/me/cv-english.html">CV</a>
+                <a href="/de/" lang="de" hreflang="de">Deutsch</a>
+            </nav>
+        </div>
+    </header>
+    <div class="page">
     <header>
         <h1>Matthias Eckardt</h1>
         <p class="title">Technical Writer | API Documentation Specialist | Automation Expert</p>
@@ -310,6 +326,7 @@
     <footer>
         <p class="contact">© 2026 <a href="https://wombat-26.github.io/me/cv-english.html">Matthias Eckardt</a> - Technical Writer Portfolio</p>
     </footer>
+    </div>
 </body>
 </html>
 
