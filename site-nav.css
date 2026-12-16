@@ -75,14 +75,23 @@
   }
 
   .site-nav-row {
+    position: relative;
     flex-wrap: wrap;
     gap: 0 24px;
     padding-block: 8px;
   }
 
+  /* Der Sprachwechsel steht oben neben dem Namen, damit das Menü in eine Zeile passt. */
+  .site-nav nav a[hreflang] {
+    position: absolute;
+    top: 8px;
+    right: var(--gutter);
+    padding-block: 2px;
+  }
+
   .site-nav nav {
     flex-wrap: wrap;
-    column-gap: 20px;
+    column-gap: clamp(12px, 4.4vw, 20px);
   }
 }
 
