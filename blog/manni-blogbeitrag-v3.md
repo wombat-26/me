@@ -2,13 +2,22 @@
 title: "manni: Wenn die Doku beweisen muss, dass sie noch stimmt"
 description: "Ein CLI-Werkzeugkasten für prüfbare Softwaredokumentation: Metadaten gegen JSON Schema, Sätze gegen Quellzeilen, Seiten gegen axe-core."
 author: Matthias Eckardt
+layout: post
+lang: de
+published_on: "2026-09-14"
+published_text: "14. September 2026"
+modified_on: "2026-12-16"
+topics: [manni, Docs-as-Code, Softwaredokumentation, Dokumentation testen, JSON Schema, axe-core, Barrierefreiheit, CI/CD]
+summary: "manni ist ein quelloffenes npm-Paket mit vier Kommandozeilenwerkzeugen für Dokumentation. meta validiert Metadaten gegen JSON Schemas, cite bindet Sätze der Doku an Zeilen im Quellcode und meldet Änderungen, a11y prüft die Barrierefreiheit mit axe-core, key verwaltet den Schlüssel für vertrauliche Quellangaben. Das Toolkit ist noch jung, der Einstieg gelingt am besten mit meta."
 ---
 
 # Wenn die Doku beweisen muss, dass sie noch stimmt
 
+> **Kurz gefasst:** manni ist ein quelloffenes npm-Paket mit vier Kommandozeilenwerkzeugen für Dokumentation. `meta` validiert Metadaten gegen JSON Schemas, `cite` bindet Sätze der Doku an Zeilen im Quellcode und meldet Änderungen, `a11y` prüft die Barrierefreiheit mit axe-core, `key` verwaltet den Schlüssel für vertrauliche Quellangaben. Das Toolkit ist noch jung, der Einstieg gelingt am besten mit `meta`.
+
 In jeder Docs-as-Code-Pipeline, die ich kenne, gibt es einen blinden Fleck. [Vale](https://vale.sh/) prüft Sprache gegen einen Styleguide. Der Linkchecker prüft Verweise. Der Build prüft, ob die Seite rendert. [Doc Detective](https://docs.doc-detective.com/) prüft, ob sich das Produkt so verhält, wie es beschrieben ist. Und keiner von ihnen merkt, dass der Standardwert für das Fetch-Timeout vor drei Sprints von 10 auf 30 Sekunden gestiegen ist, während auf Seite 9 der API-Doku weiterhin 10 steht.
 
-Das Problem ist weder neu noch anekdotisch. Die Software-Engineering-Forschung untersucht es seit Jahren unter dem Stichwort *code-comment inconsistency*. Wen et al. haben dafür 1,3 Milliarden AST-Änderungen aus der Historie von 1.500 Systemen ausgewertet und gezeigt, wie selten Kommentare tatsächlich mit dem Code fortgeschrieben werden, den sie beschreiben ([Wen et al. 2019](https://www.inf.usi.ch/lanza/Downloads/Wen2019a.pdf)). Benutzerdokumentation liegt weiter vom Code entfernt als der Kommentar direkt über der Funktion. Ihre Ausgangslage ist damit schlechter, nicht besser.
+Das Problem ist weder neu noch anekdotisch. Die Software-Engineering-Forschung untersucht es seit Jahren unter dem Stichwort *code-comment inconsistency*. Wen et al. haben dafür 1,3 Milliarden AST-Änderungen aus der Historie von 1.500 Systemen ausgewertet und gezeigt, wie selten Kommentare tatsächlich mit dem Code fortgeschrieben werden, den sie beschreiben ([Wen et al. 2019](https://www.inf.usi.ch/faculty/lanza/PUBS/P/Wen2019a.pdf)). Benutzerdokumentation liegt weiter vom Code entfernt als der Kommentar direkt über der Funktion. Ihre Ausgangslage ist damit schlechter, nicht besser.
 
 Diese Lücke ist der Grund, warum [manni](https://hawkeyexl.github.io/manni/) einen Blick wert ist.
 
@@ -41,7 +50,7 @@ Das Werkzeug liest Frontmatter oder Header aus den Quelldateien und validiert si
 
 Eindrucksvoll ist der vorhandene Schema-Pool. 23 Schemas sind eingebaut, und sie decken zwei verschiedene Ebenen ab ([Schema-Registry](https://hawkeyexl.github.io/manni/meta/reference/built-in-schemas/)). Auf der inhaltlichen Ebene stehen Vokabulare wie das [Open Knowledge Format](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md), [Diátaxis](https://diataxis.fr/), [The Good Docs Project](https://www.thegooddocsproject.dev/template) und das [Seven-Action-Modell](https://passo.uno/seven-action-model/). Auf der technischen Ebene stehen die Frontmatter-Schemata der Generatoren: [Hugo](https://gohugo.io/content-management/front-matter/), [Jekyll](https://jekyllrb.com/docs/front-matter/), [Docusaurus](https://docusaurus.io/docs/api/plugins/@docusaurus/plugin-content-docs#markdown-front-matter), [MkDocs Material](https://squidfunk.github.io/mkdocs-material/reference/), [Starlight](https://starlight.astro.build/reference/frontmatter/), [Antora](https://docs.antora.org/antora/latest/page/attributes/) und [Sphinx](https://www.sphinx-doc.org/en/master/usage/restructuredtext/field-lists.html).
 
-Wer also eine Antora-Site betreibt und wissen will, ob die Seitenattribute konsistent gesetzt sind, muss kein eigenes Schema schreiben. Unterstützt werden Markdown, MDX, AsciiDoc, reStructuredText, XML einschließlich [DITA](https://www.oasis-open.org/standard/dita-v1-3/)-Topics und -Maps sowie HTML ([Formatreferenz](https://hawkeyexl.github.io/manni/meta/reference/formats/)).
+Wer also eine Antora-Site betreibt und wissen will, ob die Seitenattribute konsistent gesetzt sind, muss kein eigenes Schema schreiben. Unterstützt werden Markdown, MDX, AsciiDoc, reStructuredText, XML einschließlich [DITA](https://docs.oasis-open.org/dita/dita/v1.3/dita-v1.3-part0-overview.html)-Topics und -Maps sowie HTML ([Formatreferenz](https://hawkeyexl.github.io/manni/meta/reference/formats/)).
 
 Der zweite Befehl heißt `fill` und ist der pragmatische Teil: Er lässt ein Sprachmodell die fehlenden Felder vorschlagen und schreibt zurück, was oberhalb einer Konfidenzschwelle liegt (Standard 0,7). Ein Vorschlag muss außerdem das Subschema des Zielfelds erfüllen und das Dokument nach dem Merge valide lassen. Der Anbieter wird erkannt, in der Reihenfolge `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, angemeldete `claude`-CLI, lokales Modell. Mit `--local` läuft die Inferenz auf dem Rechner, und jeder gehostete Anbieter wird abgelehnt ([fill-Referenz](https://hawkeyexl.github.io/manni/meta/reference/cli/#meta-fill)).
 
@@ -160,7 +169,7 @@ Alle URLs zuletzt geprüft am 14. September 2026. Geprüfte Paketversion: siehe 
 - W3C: *Web Content Accessibility Guidelines (WCAG) 2.1*, W3C Recommendation, 2018: <https://www.w3.org/TR/WCAG21/>
 - Richtlinie (EU) 2019/882 (European Accessibility Act): <https://eur-lex.europa.eu/eli/dir/2019/882/oj>
 - IHK Köln: *Barrierefreie Websites, Dienstleistungen und Produkte* (Überblick zu BFSG und EN 301 549): <https://www.ihk.de/koeln/hauptnavigation/recht-steuern/barrierefreiheit-von-webseiten-dienstleistungen-und-produkten-5921172>
-- OASIS: *Darwin Information Typing Architecture (DITA) Version 1.3*: <https://www.oasis-open.org/standard/dita-v1-3/>
+- OASIS: *Darwin Information Typing Architecture (DITA) Version 1.3*: <https://docs.oasis-open.org/dita/dita/v1.3/dita-v1.3-part0-overview.html>
 - Procida, Daniele: *Diátaxis. A systematic framework for technical documentation authoring*: <https://diataxis.fr/>
 - The Good Docs Project, Templates: <https://www.thegooddocsproject.dev/template>
 - Torre, Fabrizio Ferri: *The Seven-Action Model*, passo.uno: <https://passo.uno/seven-action-model/>
@@ -170,7 +179,7 @@ Alle URLs zuletzt geprüft am 14. September 2026. Geprüfte Paketversion: siehe 
 **Im Text belegt**
 
 - Silva, Manny (2025): *Docs as Tests. A Strategy for Resilient Technical Documentation*. Boffin Education. ISBN 978-0-9941693-6-5.
-- Wen, Fengcai; Nagy, Csaba; Bavota, Gabriele; Lanza, Michele (2019): *A Large-Scale Empirical Study on Code-Comment Inconsistencies*. In: Proceedings of the 27th International Conference on Program Comprehension (ICPC '19), S. 53–64. DOI: [10.1109/ICPC.2019.00019](https://doi.org/10.1109/ICPC.2019.00019). Volltext: <https://www.inf.usi.ch/lanza/Downloads/Wen2019a.pdf>
+- Wen, Fengcai; Nagy, Csaba; Bavota, Gabriele; Lanza, Michele (2019): *A Large-Scale Empirical Study on Code-Comment Inconsistencies*. In: Proceedings of the 27th International Conference on Program Comprehension (ICPC '19), S. 53–64. DOI: [10.1109/ICPC.2019.00019](https://doi.org/10.1109/ICPC.2019.00019). Volltext: <https://www.inf.usi.ch/faculty/lanza/PUBS/P/Wen2019a.pdf>
 - Deque Systems (2021): *The Automated Accessibility Coverage Report*: <https://www.deque.com/automated-accessibility-coverage-report/>
 - Google Chrome for Developers: *Lighthouse accessibility score*: <https://developer.chrome.com/docs/lighthouse/accessibility/scoring>
 

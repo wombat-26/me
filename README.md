@@ -5,7 +5,7 @@
 
 ## 🎯 About
 
-This repository contains my professional CV and portfolio, showcasing 14+ years of expertise in technical writing, API documentation, and developer experience. Currently working as a Senior Technical Writer and Documentation Strategist, helping teams create clear, accessible, and user-centered documentation experiences.
+This repository contains my professional CV and portfolio, showcasing 12+ years of expertise in software documentation, API documentation, and developer experience. Currently working as a Senior Technical Writer and Documentation Strategist, helping teams create clear, accessible, and user-centered documentation experiences.
 
 ## 🚀 Live CV
 
