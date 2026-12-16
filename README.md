@@ -1,7 +1,7 @@
 # Matthias Eckardt - Senior Technical Writer
 
-[![Live CV](https://img.shields.io/badge/Live%20CV-View%20Online-green?style=for-the-badge)](https://wombat-26.github.io/me/)
-[![Portfolio](https://img.shields.io/badge/Portfolio-View%20Projects-blue?style=for-the-badge)](https://wombat-26.github.io/me/portfolio-page.html)
+[![Live CV](https://img.shields.io/badge/Live%20CV-View%20Online-green?style=for-the-badge)](https://quelltext-klartext.de/me/)
+[![Portfolio](https://img.shields.io/badge/Portfolio-View%20Projects-blue?style=for-the-badge)](https://quelltext-klartext.de/me/portfolio-page.html)
 
 ## 🎯 About
 
@@ -9,11 +9,11 @@ This repository contains my professional CV and portfolio, showcasing 12+ years 
 
 ## 🚀 Live CV
 
-**[View my CV online →](https://wombat-26.github.io/me/)**
+**[View my CV online →](https://quelltext-klartext.de/me/)**
 
 ### Language Versions
-- **[English CV →](https://wombat-26.github.io/me/cv-english.html)**
-- **[German CV →](https://wombat-26.github.io/me/)**
+- **[English CV →](https://quelltext-klartext.de/me/cv-english.html)**
+- **[German CV →](https://quelltext-klartext.de/me/)**
 
 ## 💼 Professional Focus
 

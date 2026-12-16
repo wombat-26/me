@@ -7,16 +7,16 @@
     <meta name="description" content="{{ page.description | escape }}">
     <meta name="author" content="{{ page.author | escape }}">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-    <link rel="canonical" href="https://wombat-26.github.io/me{{ page.url }}">
+    <link rel="canonical" href="https://quelltext-klartext.de/me{{ page.url }}">
     <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
     <meta property="og:type" content="article">
-    <meta property="og:url" content="https://wombat-26.github.io/me{{ page.url }}">
+    <meta property="og:url" content="https://quelltext-klartext.de/me{{ page.url }}">
     <meta property="og:site_name" content="Matthias Eckardt">
     <meta property="og:title" content="{{ page.title | escape }}">
     <meta property="og:description" content="{{ page.description | escape }}">
     <meta property="og:locale" content="de_DE">
-    <meta property="og:image" content="https://wombat-26.github.io/img/og-de.png">
+    <meta property="og:image" content="https://quelltext-klartext.de/img/og-de.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="article:published_time" content="{{ page.published_on }}">
@@ -28,9 +28,9 @@
   "@graph": [
     {
       "@type": "BlogPosting",
-      "@id": "https://wombat-26.github.io/me{{ page.url }}#post",
-      "url": "https://wombat-26.github.io/me{{ page.url }}",
-      "mainEntityOfPage": "https://wombat-26.github.io/me{{ page.url }}",
+      "@id": "https://quelltext-klartext.de/me{{ page.url }}#post",
+      "url": "https://quelltext-klartext.de/me{{ page.url }}",
+      "mainEntityOfPage": "https://quelltext-klartext.de/me{{ page.url }}",
       "headline": {{ page.title | jsonify }},
       "description": {{ page.description | jsonify }},
       "abstract": {{ page.summary | jsonify }},
@@ -38,10 +38,10 @@
       "inLanguage": {{ page.lang | jsonify }},
       "datePublished": {{ page.published_on | jsonify }},
       "dateModified": {{ page.modified_on | jsonify }},
-      "image": "https://wombat-26.github.io/img/og-de.png",
-      "author": {"@id": "https://wombat-26.github.io/#person"},
-      "publisher": {"@id": "https://wombat-26.github.io/#person"},
-      "isPartOf": {"@id": "https://wombat-26.github.io/#website"},
+      "image": "https://quelltext-klartext.de/img/og-de.png",
+      "author": {"@id": "https://quelltext-klartext.de/#person"},
+      "publisher": {"@id": "https://quelltext-klartext.de/#person"},
+      "isPartOf": {"@id": "https://quelltext-klartext.de/#website"},
       "about": {
         "@type": "SoftwareApplication",
         "name": "manni",
@@ -54,18 +54,18 @@
     },
     {
       "@type": "Person",
-      "@id": "https://wombat-26.github.io/#person",
+      "@id": "https://quelltext-klartext.de/#person",
       "name": "Matthias Eckardt",
       "jobTitle": "Senior Technical Writer",
-      "url": "https://wombat-26.github.io",
-      "image": "https://wombat-26.github.io/img/portrait.webp",
+      "url": "https://quelltext-klartext.de/",
+      "image": "https://quelltext-klartext.de/img/portrait.webp",
       "sameAs": ["https://www.linkedin.com/in/meckardt26/", "https://github.com/wombat-26"]
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "Matthias Eckardt", "item": "https://wombat-26.github.io/de/"},
-        {"@type": "ListItem", "position": 2, "name": {{ page.title | jsonify }}, "item": "https://wombat-26.github.io/me{{ page.url }}"}
+        {"@type": "ListItem", "position": 1, "name": "Matthias Eckardt", "item": "https://quelltext-klartext.de/de/"},
+        {"@type": "ListItem", "position": 2, "name": {{ page.title | jsonify }}, "item": "https://quelltext-klartext.de/me{{ page.url }}"}
       ]
     }
   ]
