@@ -1,29 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://wombat-26.github.io/me/</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://wombat-26.github.io/me/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://wombat-26.github.io/me/cv-english.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://wombat-26.github.io/me/cv-english.html"/>
+    <loc>https://quelltext-klartext.de/me/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://quelltext-klartext.de/me/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quelltext-klartext.de/me/cv-english.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quelltext-klartext.de/me/cv-english.html"/>
     <lastmod>2026-12-16</lastmod>
   </url>
   <url>
-    <loc>https://wombat-26.github.io/me/cv-english.html</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://wombat-26.github.io/me/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://wombat-26.github.io/me/cv-english.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://wombat-26.github.io/me/cv-english.html"/>
+    <loc>https://quelltext-klartext.de/me/cv-english.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://quelltext-klartext.de/me/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quelltext-klartext.de/me/cv-english.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quelltext-klartext.de/me/cv-english.html"/>
     <lastmod>2026-12-16</lastmod>
   </url>
   <url>
-    <loc>https://wombat-26.github.io/me/portfolio-page.html</loc>
+    <loc>https://quelltext-klartext.de/me/portfolio-page.html</loc>
     <lastmod>2026-12-16</lastmod>
   </url>
   <url>
-    <loc>https://wombat-26.github.io/me/appimpressum.html</loc>
+    <loc>https://quelltext-klartext.de/me/appimpressum.html</loc>
     <lastmod>2026-12-16</lastmod>
   </url>
   <url>
-    <loc>https://wombat-26.github.io/me/blog/manni-blogbeitrag-v3.html</loc>
+    <loc>https://quelltext-klartext.de/me/blog/manni-blogbeitrag-v3.html</loc>
     <lastmod>2026-12-16</lastmod>
   </url>
 </urlset>
