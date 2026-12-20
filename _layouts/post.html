@@ -54,7 +54,7 @@
       "author": {"@id": "https://quelltext-klartext.de/#person"},
       "publisher": {"@id": "https://quelltext-klartext.de/#person"},
       "isPartOf": {"@id": "https://quelltext-klartext.de/#website"},
-      "about": {
+      "about": {% if page.about_manni %}{
         "@type": "SoftwareApplication",
         "name": "manni",
         "applicationCategory": "DeveloperApplication",
@@ -62,7 +62,7 @@
         "url": "https://hawkeyexl.github.io/manni/",
         "sameAs": "https://github.com/hawkeyexl/manni",
         "author": {"@type": "Person", "name": "Manny Silva"}
-      }
+      }{% else %}{{ page.about | jsonify }}{% endif %}
     },
     {
       "@type": "Person",

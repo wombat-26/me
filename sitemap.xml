@@ -36,4 +36,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://quelltext-klartext.de/me/blog/manni-blog-post-en.html"/>
     <lastmod>2026-12-19</lastmod>
   </url>
+  <url>
+    <loc>https://quelltext-klartext.de/me/blog/software-documentation-2027-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://quelltext-klartext.de/me/blog/softwaredokumentation-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quelltext-klartext.de/me/blog/software-documentation-2027-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quelltext-klartext.de/me/blog/software-documentation-2027-en.html"/>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://quelltext-klartext.de/me/blog/softwaredokumentation-2027.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://quelltext-klartext.de/me/blog/softwaredokumentation-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quelltext-klartext.de/me/blog/software-documentation-2027-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quelltext-klartext.de/me/blog/software-documentation-2027-en.html"/>
+    <lastmod>2026-12-20</lastmod>
+  </url>
 </urlset>

@@ -4,6 +4,7 @@ description: "Ein CLI-Werkzeugkasten für prüfbare Softwaredokumentation: Metad
 author: Matthias Eckardt
 layout: post
 lang: de
+about_manni: true
 alternate_en: /me/blog/manni-blog-post-en.html
 published_on: "2026-09-14"
 published_text: "14. September 2026"
