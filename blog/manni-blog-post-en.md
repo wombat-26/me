@@ -4,6 +4,7 @@ description: "A CLI toolkit for testable software documentation: metadata agains
 author: Matthias Eckardt
 layout: post
 lang: en
+about_manni: true
 alternate_de: /me/blog/manni-blogbeitrag-v3.html
 published_on: "2026-09-14"
 published_text: "14 September 2026"
