@@ -184,8 +184,40 @@ body {
   padding: 0;
 }
 
+/* Der ganze Eintrag ist klickbar, es bleibt aber bei einem Link: dem Titel */
 .post-list li {
-  margin: 0 0 40px;
+  position: relative;
+  margin: 0 -20px 16px;
+  padding: 20px;
+}
+
+.post-list li:hover,
+.post-list li:focus-within {
+  background: var(--paper-2);
+}
+
+.post-list h2 a::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.post-list h2 a:focus-visible {
+  outline: none;
+}
+
+.post-list li:has(a:focus-visible) {
+  outline: 2px solid var(--ink);
+}
+
+.post-list-more {
+  margin-bottom: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.post-list li:hover .post-list-more {
+  text-decoration-thickness: 2px;
 }
 
 .post-list h2 {
