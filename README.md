@@ -17,7 +17,7 @@ The main website, with projects, FAQs and contact, lives in
 | Page | English | German |
 |------|---------|--------|
 | CV | [cv-english.html](https://quelltext-klartext.de/me/cv-english.html) | [Lebenslauf](https://quelltext-klartext.de/me/) |
-| Portfolio | [Writing samples](https://quelltext-klartext.de/me/portfolio-page.html) | |
+| Portfolio | [Writing samples and software projects](https://quelltext-klartext.de/me/portfolio-page.html) | [Arbeitsproben](https://quelltext-klartext.de/me/arbeitsproben.html) |
 | Blog, December 2026 | [Your docs have a new reader: what companies need from technical writers in 2027](https://quelltext-klartext.de/me/blog/software-documentation-2027-en.html) | [Ihre Doku hat einen neuen Leser](https://quelltext-klartext.de/me/blog/softwaredokumentation-2027.html) |
 | Blog, September 2026 | [manni: When docs have to prove they're still right](https://quelltext-klartext.de/me/blog/manni-blog-post-en.html) | [manni: Wenn die Doku beweisen muss, dass sie noch stimmt](https://quelltext-klartext.de/me/blog/manni-blogbeitrag-v3.html) |
 
@@ -47,7 +47,8 @@ Old addresses below `wombat-26.github.io/resume/` redirect to these pages.
 ```text
 index.html            German CV
 cv-english.html       English CV
-portfolio-page.html   writing samples
+portfolio-page.html   writing samples and software projects (English)
+arbeitsproben.html    the same in German
 blog/                 posts (Markdown, German and English)
 _layouts/post.html    layout of the posts
 site-nav.css          navigation shared with the main website
