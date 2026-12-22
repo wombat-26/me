@@ -97,6 +97,7 @@
                 <h2><a href="/me{{ p.url }}">{{ p.title | escape }}</a></h2>
                 <p class="post-meta"><time datetime="{{ p.published_on }}">{{ p.published_text }}</time></p>
                 <p>{{ p.summary | escape }}</p>
+                <p class="post-list-more" aria-hidden="true">{% if en %}Read more{% else %}Weiterlesen{% endif %}</p>
             </li>
 {%- endfor %}
         </ol>
