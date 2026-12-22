@@ -90,7 +90,7 @@
     </header>
     <main class="post">
         <h1>{{ page.heading }}</h1>
-        <p class="post-meta">{{ page.description }}{% if page.alternate_de %} · <a href="{{ page.alternate_de }}" lang="de" hreflang="de">Auf Deutsch</a>{% endif %}{% if page.alternate_en %} · <a href="{{ page.alternate_en }}" lang="en" hreflang="en">In English</a>{% endif %}</p>
+        <p class="post-meta">{{ page.description }}</p>
         <ol class="post-list">
 {%- for p in posts %}
             <li>
