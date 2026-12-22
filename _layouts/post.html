@@ -113,9 +113,9 @@
     </header>
     <main class="post">
 {%- if en %}
-        <p class="post-meta">Blog post by {{ page.author | escape }}, <time datetime="{{ page.published_on }}">{{ page.published_text }}</time>{% if page.alternate_de %} · <a href="{{ page.alternate_de }}" lang="de" hreflang="de">Auf Deutsch lesen</a>{% endif %}</p>
+        <p class="post-meta">Blog post by {{ page.author | escape }}, <time datetime="{{ page.published_on }}">{{ page.published_text }}</time></p>
 {%- else %}
-        <p class="post-meta">Blogbeitrag von {{ page.author | escape }}, <time datetime="{{ page.published_on }}">{{ page.published_text }}</time>{% if page.alternate_en %} · <a href="{{ page.alternate_en }}" lang="en" hreflang="en">Read in English</a>{% endif %}</p>
+        <p class="post-meta">Blogbeitrag von {{ page.author | escape }}, <time datetime="{{ page.published_on }}">{{ page.published_text }}</time></p>
 {%- endif %}
         <article>
 {{ content }}
