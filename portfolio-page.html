@@ -359,12 +359,12 @@
             }
             
             .page > footer {
-                margin-top: 14px;
+                display: none;
             }
             
             /* Safari ignores break-after: avoid. The heading reserves room for what follows, and draws its line itself. */
             h2 {
-                margin-top: 16px;
+                margin-top: 13px;
                 padding-bottom: 0;
                 border-bottom: 0;
                 break-inside: avoid;
@@ -379,17 +379,31 @@
                 border-top: 1px solid #bbb;
             }
             
+            /* An introduction stands between heading and first card */
+            h2:has(+ p)::after {
+                height: 19rem;
+                margin-bottom: -18.6rem;
+            }
+            
+            /* The skills stay together on one page */
+            .section:last-of-type {
+                display: inline-block;
+                width: 100%;
+                vertical-align: top;
+                break-inside: avoid;
+            }
+            
             .section:last-of-type h2::after {
-                height: 4rem;
-                margin-bottom: -3.6rem;
+                height: 0 !important;
+                margin-bottom: 0.4rem !important;
             }
             
             /* Inline blocks, because Safari cuts blocks at the end of a page but never a line */
             .work-sample {
                 display: inline-block;
                 width: 100%;
-                margin-bottom: 8px;
-                padding: 8px 12px;
+                margin-bottom: 6px;
+                padding: 7px 12px;
                 vertical-align: top;
                 break-inside: avoid;
                 background-color: #f5f5f5;
