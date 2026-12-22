@@ -1,51 +1,58 @@
-# Matthias Eckardt - Senior Technical Writer
+# Matthias Eckardt – Senior Technical Writer, Munich
 
-[![Live CV](https://img.shields.io/badge/Live%20CV-View%20Online-green?style=for-the-badge)](https://quelltext-klartext.de/me/)
-[![Portfolio](https://img.shields.io/badge/Portfolio-View%20Projects-blue?style=for-the-badge)](https://quelltext-klartext.de/me/portfolio-page.html)
+[![CV](https://img.shields.io/badge/CV-English-1f3a68?style=for-the-badge)](https://quelltext-klartext.de/me/cv-english.html)
+[![Lebenslauf](https://img.shields.io/badge/Lebenslauf-Deutsch-1f3a68?style=for-the-badge)](https://quelltext-klartext.de/me/)
+[![Portfolio](https://img.shields.io/badge/Portfolio-Writing%20samples-1f3a68?style=for-the-badge)](https://quelltext-klartext.de/me/portfolio-page.html)
+[![Website](https://img.shields.io/badge/Website-quelltext--klartext.de-1f3a68?style=for-the-badge)](https://quelltext-klartext.de)
 
-## 🎯 About
+CV, portfolio and blog of a senior technical writer with more than 12 years in software documentation.
+Available at short notice for a permanent position.
 
-This repository contains my professional CV and portfolio, showcasing 12+ years of expertise in software documentation, API documentation, and developer experience. Currently working as a Senior Technical Writer and Documentation Strategist, helping teams create clear, accessible, and user-centered documentation experiences.
+This repository is the `/me/` part of [quelltext-klartext.de](https://quelltext-klartext.de) (DE/EN).
+The main website, with projects, FAQs and contact, lives in
+[wombat-26.github.io](https://github.com/wombat-26/wombat-26.github.io).
 
-## 🚀 Live CV
+## Pages
 
-**[View my CV online →](https://quelltext-klartext.de/me/)**
+| Page | English | German |
+|------|---------|--------|
+| CV | [cv-english.html](https://quelltext-klartext.de/me/cv-english.html) | [Lebenslauf](https://quelltext-klartext.de/me/) |
+| Portfolio | [Writing samples](https://quelltext-klartext.de/me/portfolio-page.html) | |
+| Blog, December 2026 | [Your docs have a new reader: what companies need from technical writers in 2027](https://quelltext-klartext.de/me/blog/software-documentation-2027-en.html) | [Ihre Doku hat einen neuen Leser](https://quelltext-klartext.de/me/blog/softwaredokumentation-2027.html) |
+| Blog, September 2026 | [manni: When docs have to prove they're still right](https://quelltext-klartext.de/me/blog/manni-blog-post-en.html) | [manni: Wenn die Doku beweisen muss, dass sie noch stimmt](https://quelltext-klartext.de/me/blog/manni-blogbeitrag-v3.html) |
 
-### Language Versions
-- **[English CV →](https://quelltext-klartext.de/me/cv-english.html)**
-- **[German CV →](https://quelltext-klartext.de/me/)**
+Old addresses below `wombat-26.github.io/resume/` redirect to these pages.
 
-## 💼 Professional Focus
+## Focus
 
-- **API Documentation & Developer Portals**
-- **Docs-as-Code Implementation**
-- **Content Strategy & Information Architecture**
-- **Developer Experience (DX) Optimization**
-- **Automation & CI/CD Integration**
+- Software and API documentation, developer docs
+- Docs-as-code with AsciiDoc and Markdown, builds and checks in CI/CD
+- Structure for large documentation sets, migrations from MadCap Flare
+  ([MadCap Converter](https://github.com/wombat-26/madcap-converter))
+- UX copy reviews in the product team, localization
+- Documentation that AI assistants can read
 
-## 🛠️ Technical Implementation
+## How the pages are built
 
-This CV is built with modern web technologies and SEO best practices:
+- Static HTML for the CVs and the portfolio, Markdown posts rendered by GitHub Pages (Jekyll) with
+  `_layouts/post.html`
+- Fonts served from this repository (`fonts/`, licenses included), nothing loaded from Google
+- Contact details are not in the source as plain text; `contact.js` assembles them in the browser
+- Schema.org JSON-LD (Person, BlogPosting), Open Graph cards, canonical addresses on quelltext-klartext.de,
+  `sitemap.xml` for these pages
+- Print layout for the CVs
 
-### Features
-- **Responsive Design** - Optimized for desktop, tablet, and mobile
-- **Print-Friendly** - Professional layout for PDF generation
-- **SEO Optimized** - Schema.org structured data, meta tags, sitemap
-- **Accessibility** - WCAG compliant design and markup
-- **Modern Typography** - Plus Jakarta Sans and Space Grotesk fonts
+## Repository structure
 
-### Technologies Used
-- HTML5 with semantic markup
-- CSS3 with Flexbox and Grid
-- JSON-LD structured data (Schema.org)
-- Open Graph and Twitter Card meta tags
-- Responsive design principles
-
-### SEO & Discoverability
-- ✅ Comprehensive meta tags and descriptions
-- ✅ Schema.org Person and WebPage markup
-- ✅ XML sitemap for search engines
-- ✅ robots.txt for crawler guidance
-- ✅ Open Graph tags for social sharing
-
-## 📁 Repository Structure
+```text
+index.html            German CV
+cv-english.html       English CV
+portfolio-page.html   writing samples
+blog/                 posts (Markdown, German and English)
+_layouts/post.html    layout of the posts
+site-nav.css          navigation shared with the main website
+post.css              post styles
+contact.js            assembles the contact details
+fonts/                local web fonts with licenses
+sitemap.xml           sitemap of /me/
+```
