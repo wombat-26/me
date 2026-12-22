@@ -77,7 +77,8 @@
       "@type": "BreadcrumbList",
       "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Matthias Eckardt", "item": "https://quelltext-klartext.de/{% unless en %}de/{% endunless %}"},
-        {"@type": "ListItem", "position": 2, "name": {{ page.title | jsonify }}, "item": "https://quelltext-klartext.de/me{{ page.url }}"}
+        {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://quelltext-klartext.de/me/blog/{% if en %}en.html{% endif %}"},
+        {"@type": "ListItem", "position": 3, "name": {{ page.title | jsonify }}, "item": "https://quelltext-klartext.de/me{{ page.url }}"}
       ]
     }
   ]
@@ -93,7 +94,7 @@
             <a class="site-name" href="/">Matthias Eckardt</a>
             <nav aria-label="Main">
                 <a href="/#projects">Projects</a>
-                <a href="/#blog">Blog</a>
+                <a href="/me/blog/en.html">Blog</a>
                 <a href="/#contact">Contact</a>
                 <a href="/me/cv-english.html">CV</a>
                 <a href="{{ page.alternate_de | default: '/de/' }}" lang="de" hreflang="de">Deutsch</a>
@@ -102,7 +103,7 @@
             <a class="site-name" href="/de/">Matthias Eckardt</a>
             <nav aria-label="Hauptnavigation">
                 <a href="/de/#projects">Projekte</a>
-                <a href="/de/#blog">Blog</a>
+                <a href="/me/blog/">Blog</a>
                 <a href="/de/#contact">Kontakt</a>
                 <a href="/me/">Lebenslauf</a>
                 <a href="{{ page.alternate_en | default: '/' }}" lang="en" hreflang="en">English</a>
@@ -119,6 +120,16 @@
         <article>
 {{ content }}
         </article>
+{%- assign more = site.pages | where: "layout", "post" | where: "lang", page.lang | sort: "published_on" | reverse %}
+        <nav class="post-more" aria-labelledby="post-more-title">
+            <h2 id="post-more-title">{% if en %}More posts{% else %}Weitere Beiträge{% endif %}</h2>
+            <ul>
+{%- for p in more %}{% unless p.url == page.url %}
+                <li><a href="/me{{ p.url }}">{{ p.title | escape }}</a> <span class="post-more-date">{{ p.published_text }}</span></li>
+{%- endunless %}{% endfor %}
+            </ul>
+            <p><a href="/me/blog/{% if en %}en.html{% endif %}">{% if en %}All blog posts{% else %}Alle Blogbeiträge{% endif %}</a></p>
+        </nav>
         <aside class="post-author">
 {%- if en %}
             <p>Matthias Eckardt is a senior technical writer in Munich. His tool <a href="/#flareconverter">MadCap Converter</a> turns complete Flare projects into AsciiDoc or Writerside.</p>

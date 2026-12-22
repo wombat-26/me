@@ -153,3 +153,45 @@ body {
     margin: 0;
   }
 }
+
+/* Weitere Beiträge unter einem Beitrag und Blog-Übersicht */
+.post-more {
+  margin: 56px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+}
+
+.post-more h2 {
+  margin-top: 0;
+}
+
+.post-more ul {
+  padding-left: 1.2em;
+}
+
+.post-more li {
+  margin-bottom: 8px;
+}
+
+.post-more-date {
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.post-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.post-list li {
+  margin: 0 0 40px;
+}
+
+.post-list h2 {
+  margin: 0 0 4px;
+}
+
+.post-list h2 a {
+  color: inherit;
+}
