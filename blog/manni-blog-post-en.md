@@ -10,12 +10,14 @@ published_on: "2026-09-14"
 published_text: "14 September 2026"
 modified_on: "2026-12-23"
 topics: [manni, docs-as-code, software documentation, testing documentation, JSON Schema, axe-core, accessibility, CI/CD]
-summary: "manni is an open source npm package with four command line tools for documentation. meta validates metadata against JSON Schemas, cite ties sentences in the docs to lines of source code and flags changes, a11y checks accessibility with axe-core, and key manages the key for confidential source references. The toolkit is still young, and meta is the best place to start."
+summary: "manni is an open source npm package with command line tools for testable documentation. meta validates metadata against JSON Schemas, cite ties sentences in the docs to lines of source code and flags changes, a11y checks accessibility with axe-core, and key manages the key for confidential source references. The toolkit is still young and growing fast, and meta is the best place to start."
 ---
 
 # When docs have to prove they're still right
 
-> **In short:** manni is an open source npm package with four command line tools for documentation. `meta` validates metadata against JSON Schemas, `cite` ties sentences in the docs to lines of source code and flags changes, `a11y` checks accessibility with axe-core, and `key` manages the key for confidential source references. The toolkit is still young, and `meta` is the best place to start.
+> **In short:** manni is an open source npm package with command line tools for testable documentation. `meta` validates metadata against JSON Schemas, `cite` ties sentences in the docs to lines of source code and flags changes, `a11y` checks accessibility with axe-core, and `key` manages the key for confidential source references. The toolkit is still young and growing fast, and `meta` is the best place to start.
+
+*Updated on 23 December 2026 for version 4.35. When it was published in September, this post described version 2.1 with four tools.*
 
 Every docs-as-code pipeline I know has a blind spot. [Vale](https://vale.sh/) checks the language against a style guide. The link checker checks the links. The build checks that the page renders. [Doc Detective](https://docs.doc-detective.com/) checks that the product behaves the way the docs say it does. And none of them notices that the default fetch timeout went up from 10 to 30 seconds three sprints ago, while page 9 of the API docs still says 10.
 
@@ -25,14 +27,14 @@ That gap is why [manni](https://hawkeyexl.github.io/manni/) is worth a look.
 
 ## What does manni solve?
 
-`manni` is a family of command line tools for documentation that needs to be tested. One npm package, four tools, one shared config file. Every call follows the same pattern:
+`manni` is a family of command line tools for documentation that needs to be tested. One npm package, one shared config file, one tool per job. Every call follows the same pattern:
 
 ```bash
 npm install -D @hawkeyexl/manni
 npx @hawkeyexl/manni meta validate docs/
 ```
 
-The word after `manni` is the tool: `meta`, `cite`, `a11y` or `key`. Each one has its own subcommands, its own section in the docs and its own key in `manni.config.yaml` ([project overview](https://hawkeyexl.github.io/manni/)).
+The word after `manni` is the tool. This post covers the four that the package contained in mid-September: `meta`, `cite`, `a11y` and `key`. Nine more have joined since, [more on them below](#whats-new-since-september). Each one has its own subcommands, its own section in the docs and its own key in `manni.config.yaml` ([project overview](https://hawkeyexl.github.io/manni/)).
 
 The project comes from Manny Silva, the developer behind [Doc Detective](https://docs.doc-detective.com/) and author of *Docs as Tests* ([Silva 2025](https://www.barnesandnoble.com/w/docs-as-tests-manny-silva/1147310716)). You can tell: every check is a CLI command with a defined exit code, built along the lines of [clig.dev](https://clig.dev/), and every check can fail a build. The package is [MIT licensed](https://github.com/hawkeyexl/manni/blob/main/LICENSE) and needs Node.js 24 or later ([README](https://github.com/hawkeyexl/manni#install)).
 
@@ -44,19 +46,20 @@ The tool reads the front matter or header of your source files and validates it 
 
 ```
 ✗ docs/intro.md
-    (root)      must have required property 'type'   (line 1)  [google:okf:0.1]
-    /timestamp  must match format "date-time"        (line 9)  [google:okf:0.1]
+    (root)      must have required property 'type'         (line 1)  [google:okf:0.1]
+    /timestamp  must match format "date-time"              (line 3)  [google:okf:0.1]
+    (root)      must have required property 'description'  (line 1)  [manni:core:1.0.0]
 
-1 file checked, 0 passed, 1 failed, 0 errors
+1 file checked, 0 passed, 1 failed, 3 errors
 ```
 
-What really stands out is the set of schemas it ships with. There are 23 built in, and they cover two different levels ([schema registry](https://hawkeyexl.github.io/manni/meta/reference/built-in-schemas/)). On the content level, you get vocabularies like the [Open Knowledge Format](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md), [Diátaxis](https://diataxis.fr/), [The Good Docs Project](https://www.thegooddocsproject.dev/template) and the [Seven-Action Model](https://passo.uno/seven-action-model/). On the technical level, you get the front matter schemas of the site generators: [Hugo](https://gohugo.io/content-management/front-matter/), [Jekyll](https://jekyllrb.com/docs/front-matter/), [Docusaurus](https://docusaurus.io/docs/api/plugins/@docusaurus/plugin-content-docs#markdown-front-matter), [MkDocs Material](https://squidfunk.github.io/mkdocs-material/reference/), [Starlight](https://starlight.astro.build/reference/frontmatter/), [Antora](https://docs.antora.org/antora/latest/page/attributes/) and [Sphinx](https://www.sphinx-doc.org/en/master/usage/restructuredtext/field-lists.html).
+What really stands out is the set of schemas it ships with. In version 4.35, `manni meta schemas` lists 69 entries, including several versions and strict variants of the same schemas. Besides manni's own vocabularies, they cover two different levels ([schema registry](https://hawkeyexl.github.io/manni/meta/reference/schemas/)). On the content level, you get vocabularies like the [Open Knowledge Format](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md), [Diátaxis](https://diataxis.fr/), [The Good Docs Project](https://www.thegooddocsproject.dev/template) and the [Seven-Action Model](https://7act.org/). On the technical level, you get the front matter schemas of the site generators: [Hugo](https://gohugo.io/content-management/front-matter/), [Jekyll](https://jekyllrb.com/docs/front-matter/), [Docusaurus](https://docusaurus.io/docs/api/plugins/@docusaurus/plugin-content-docs#markdown-front-matter), [MkDocs Material](https://squidfunk.github.io/mkdocs-material/reference/), [Starlight](https://starlight.astro.build/reference/frontmatter/), [Antora](https://docs.antora.org/antora/latest/page/attributes/) and [Sphinx](https://www.sphinx-doc.org/en/master/usage/restructuredtext/field-lists.html).
 
 So if you run an Antora site and want to know whether your page attributes are set consistently, you don't have to write your own schema. Supported formats are Markdown, MDX, AsciiDoc, reStructuredText, XML including [DITA](https://docs.oasis-open.org/dita/dita/v1.3/dita-v1.3-part0-overview.html) topics and maps, and HTML ([format reference](https://hawkeyexl.github.io/manni/meta/reference/formats/)).
 
-The second command is `fill`, and it's the practical one: it asks a language model to suggest the missing fields and writes back whatever scores above a confidence threshold (0.7 by default). A suggestion also has to satisfy the subschema of its target field and keep the document valid after the merge. The provider is detected in this order: `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, a signed-in `claude` CLI, a local model. With `--local`, inference runs on your machine and every hosted provider is refused ([fill reference](https://hawkeyexl.github.io/manni/meta/reference/cli/#meta-fill)).
+The second command is `fill`, and it's the practical one: it asks a language model to suggest the missing fields and writes back whatever scores above a confidence threshold (0.7 by default). A suggestion also has to satisfy the subschema of its target field and keep the document valid after the merge. The provider is detected in this order: `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, a `claude` CLI, a local model. With `--local`, inference runs on your machine and a hosted provider named in the config is set aside ([fill reference](https://hawkeyexl.github.io/manni/meta/reference/cli/#meta-fill)).
 
-If your company has a strict data egress policy, `--local` is the switch that matters. And one detail worth knowing for CI: without `--provider`, a runner that loses its API key quietly falls back to the local model and downloads it, instead of turning the build red. So pin your provider.
+If your company has a strict data egress policy, `--local` is the switch that matters. And one detail worth knowing for CI: without `--provider`, a runner that loses its API key falls back to the local model and downloads it. You get a warning, but the build doesn't turn red. So pin your provider.
 
 ## cite: the sentence and the line it stands on
 
@@ -72,18 +75,18 @@ From then on, `manni cite check` checks both ends. If someone changes the timeou
 
 ```
 ✗ docs/limits.md
-    ✗ fetch-timeout   :9 current   lib/limits.ts:2 changed since 9265563, 1 commit
+    ✗ fetch-timeout   :19 current   lib/limits.ts:2 changed since d36abda, 1 commit
 ```
 
-On the left is the state of the docs page, on the right the state of the source. The sentence on line 9 hasn't changed, but the source line has. So the finding points to exactly the line a human needs to touch: exit code 1, CI goes red, with an annotation right where it belongs ([finding states and exit codes](https://hawkeyexl.github.io/manni/cite/fix/)).
+On the left is the state of the docs page, on the right the state of the source. The sentence is now on line 19, because the citation in the front matter pushed it down. It hasn't changed, but the source line has. So the finding points to exactly the line a human needs to touch: exit code 1, CI goes red, with an annotation right where it belongs ([finding states and exit codes](https://hawkeyexl.github.io/manni/cite/fix/)).
 
 Three things decide whether a tool like this is useful or just creates alert noise:
 
 **It runs on Git alone.** No model, no network, one hash per end. That means it's deterministic and reproducible, with no token budget and no rate limit in your pipeline. For a gate that runs on every pull request, that's not a nice extra, it's a must.
 
-**Moved isn't changed.** If a line just got new neighbours above it, it counts as `moved`, and one command fixes the pins. A human only gets asked when the bytes themselves have changed. That's exactly the distinction most home-grown solutions get wrong.
+**Moved isn't changed.** If a line just got new neighbours above it, it counts as `moved`, and `manni cite update` fixes the pins. The build stays green, you only get a warning. A human only gets asked when the bytes themselves have changed. That's exactly the distinction most home-grown solutions get wrong.
 
-**The sentence doesn't appear twice on the page.** The citation doesn't repeat the sentence in the front matter, it hashes its lines. So fixing a typo next to it doesn't trigger a false alarm. If you'd rather keep citations out of the page entirely, you can put them in a [sidecar manifest](https://hawkeyexl.github.io/manni/cite/set-up/citations-in-a-sidecar/).
+**The sentence doesn't appear twice on the page.** The citation doesn't repeat the sentence in the front matter, it hashes its lines. So fixing a typo next to it doesn't trigger a false alarm. If you'd rather keep citations out of the page entirely, you can put them in a [sidecar manifest](https://hawkeyexl.github.io/manni/cite/set-up/citations-in-a-sidecar/). manni now recommends that itself: `meta validate` warns when citations sit in the front matter.
 
 The docs are upfront about the limits: the tool doesn't judge whether the sentence was ever right, and it doesn't read the source for meaning. A `changed` is a question for a human, nothing more. The value is all in how precisely that question is framed.
 
@@ -91,7 +94,7 @@ The docs are upfront about the limits: the tool doesn't judge whether the senten
 
 `manni key` is the smallest tool in the family and exists for one case only: the docs are public, but the code isn't. A citation would then expose internal file paths and line numbers.
 
-The way out is encrypted source references. `key` sets and rotates the key that all four tools share ([key overview](https://hawkeyexl.github.io/manni/key/)). The citation stays checkable without revealing how your repository is structured ([Public docs, private code](https://hawkeyexl.github.io/manni/cite/set-up/public-docs-private-code/)). If your docs and code live in the same public repository anyway, you don't need this tool.
+The way out is encrypted source references. `key` sets and rotates the key that `cite` uses to encrypt source paths and `meta` to encrypt individual field values ([key overview](https://hawkeyexl.github.io/manni/key/)). The citation stays checkable without revealing how your repository is structured ([Public docs, private code](https://hawkeyexl.github.io/manni/cite/set-up/public-docs-private-code/)). If your docs and code live in the same public repository anyway, you don't need this tool.
 
 ## a11y: axe-core across the whole site
 
@@ -110,6 +113,24 @@ More important than the formula is what a green run doesn't prove. The axe-core 
 In Europe, that's more than an academic distinction. Since 28 June 2025, the [European Accessibility Act](https://eur-lex.europa.eu/eli/dir/2019/882/oj) applies across the EU; Germany implements it through the Barrierefreiheitsstärkungsgesetz (Accessibility Strengthening Act). For websites, the relevant standard is EN 301 549, which in turn points to WCAG 2.1 Level AA ([IHK Köln](https://www.ihk.de/koeln/hauptnavigation/recht-steuern/barrierefreiheit-von-webseiten-dienstleistungen-und-produkten-5921172)). Whether a documentation site is covered depends on whether a consumer service is provided through it. Purely B2B offerings are exempt. But if you show stakeholders a green `manni a11y` run as proof of compliance, you're showing them something you don't have.
 
 There's no `--fix`, and the reason makes sense: the check only sees the rendered page, never the Markdown, the template or the component tree that produced it ([Fix a failing check](https://hawkeyexl.github.io/manni/a11y/fix/)). The browser doesn't come with the package install and needs to be set up once.
+
+## What's new since September
+
+Version 4.35 ships nine more tools. The descriptions follow the program's own help and haven't been tested in practice here:
+
+| Tool | Job |
+|---|---|
+| `lint` | Checks the structure of a page against templates per document type |
+| `term` | Checks terms and the references to them |
+| `strategy` | Checks pages against audiences, personas and journeys |
+| `test` | Runs the procedures in the docs as tests, through Doc Detective |
+| `docevals` | Evaluates pages with fixed rules and with a language model |
+| `tracevals` | Evaluates AI agent sessions against their instructions |
+| `graph` | Builds a knowledge graph from page metadata and structure |
+| `vector` | Builds and searches embeddings of the pages |
+| `site` | Starts and builds the docs site |
+
+More useful at first is a command that sits above them: `manni check` runs every check the repository has set up, which makes it a single gate for CI. `manni status` shows which ones those are.
 
 ## The alternative: include instead of cite
 
@@ -136,7 +157,7 @@ The tools answer different questions, and none of them is already answered by th
 
 Three things to keep in mind before you put this into a production pipeline.
 
-**Maturity.** The toolkit is new. The package's first release was in September 2026, the [repository](https://github.com/hawkeyexl/manni) has a single maintainer and practically no outside user base yet. Only `meta`, as the former `docmeta`, has real history; `cite`, `a11y` and `key` are a few weeks old. Development is clearly heavily agent-assisted, with a proposal document for each larger change. That's unusually well documented, but it's no substitute for real-world experience. Pin the version, don't build against `latest`.
+**Maturity.** The toolkit is new and moving fast. Between the first release on 6 September 2026 and mid-December, 96 versions appeared [on npm](https://www.npmjs.com/package/@hawkeyexl/manni), four of them major. Since version 3.0, even the default run asks for more fields than before. Only `meta`, as the former `docmeta`, has a longer history; the docs label `cite`, `key` and seven of the new tools as beta. The [repository](https://github.com/hawkeyexl/manni) still has a single maintainer. Development is clearly heavily agent-assisted, with a proposal document for each larger change. That's unusually well documented, but it's no substitute for real-world experience. Pin the version, don't build against `latest`, and read the release notes before every update.
 
 **Maintenance.** A citation is a promise. Every pinned statement needs to be confirmed or re-pinned after every refactoring. Pin 800 sentences, and you have 800 potential findings. This only scales if you're selective: limits, defaults, error codes, version numbers, endpoint names. Conceptual prose doesn't belong on that list.
 
@@ -144,7 +165,7 @@ Three things to keep in mind before you put this into a production pipeline.
 
 ## A realistic way to start
 
-Don't start with `cite`, start with `meta`. It runs without any config against a built-in schema that only requires `type`, and gives you a picture of your docset in about a minute ([Get started](https://hawkeyexl.github.io/manni/meta/get-started/)).
+Don't start with `cite`, start with `meta`. It runs without any config against eleven built-in schemas. Only `type`, `title` and `description` are required, everything else is checked only when a page carries it. That quickly gives you a picture of your docset ([Get started](https://hawkeyexl.github.io/manni/meta/get-started/)).
 
 For `cite`, I'd pick a pilot with a clear answer: the ten to twenty statements that were wrong most often over the past two years. Usually those are numbers. If after a quarter the real findings outnumber the pure pin repairs, it was worth the effort. If not, you delete twenty entries and you've lost nothing.
 
@@ -156,7 +177,7 @@ Why this matters now: AI assistants read your docs too, and they believe every s
 
 ## Sources
 
-All URLs last checked on 14 September 2026. Package version checked: see `npm view @hawkeyexl/manni version`.
+All URLs last checked on 23 December 2026. Package version checked: 4.35.0. The `meta` and `cite` output comes from test runs with this version, with the help text trimmed.
 
 **Tool and documentation**
 
@@ -176,7 +197,7 @@ All URLs last checked on 14 September 2026. Package version checked: see `npm vi
 - OASIS: *Darwin Information Typing Architecture (DITA) Version 1.3*: <https://docs.oasis-open.org/dita/dita/v1.3/dita-v1.3-part0-overview.html>
 - Procida, Daniele: *Diátaxis. A systematic framework for technical documentation authoring*: <https://diataxis.fr/>
 - The Good Docs Project, Templates: <https://www.thegooddocsproject.dev/template>
-- Torre, Fabrizio Ferri: *The Seven-Action Model*, passo.uno: <https://passo.uno/seven-action-model/>
+- Ferri Benedetti, Fabrizio: *Seven-Action Documentation Model*: <https://7act.org/>
 - Google Cloud Platform: *Open Knowledge Format (OKF) Specification*: <https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md>
 - *Command Line Interface Guidelines*: <https://clig.dev/>
 
