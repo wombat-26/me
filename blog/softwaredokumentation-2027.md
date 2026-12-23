@@ -7,7 +7,7 @@ lang: de
 alternate_en: /me/blog/software-documentation-2027-en.html
 published_on: "2026-12-20"
 published_text: "20. Dezember 2026"
-modified_on: "2026-12-20"
+modified_on: "2026-12-23"
 topics: [Softwaredokumentation, Technical Writer, KI, Docs-as-Code, AsciiDoc, MCP, EU-Maschinenverordnung, Cyber Resilience Act, Migration, MadCap Flare]
 about: [Softwaredokumentation, Technical Writing, Docs-as-Code]
 summary: "KI-Assistenten lesen Dokumentation für Kunden mit und übernehmen jeden Fehler. KI schreibt schneller, aber nicht richtiger, deshalb wird Faktenprüfung wichtiger. Docs-as-Code mit AsciiDoc wird Standard, und ab 2027 verlangen EU-Maschinenverordnung und Cyber Resilience Act gepflegte digitale Doku. Unternehmen sollten Technical Writer suchen, die Doku als System bauen: Informationsarchitektur, Docs-as-Code, Prüfung von KI-Entwürfen und Migration aus Altsystemen."
@@ -44,7 +44,7 @@ Suchen Sie keine reine Schreibkraft. Suchen Sie jemanden, der Doku als komplexes
 
 ## Was ich davon heute schon liefere
 
-- **Migration nach AsciiDoc:** Mein [MadCap Converter](https://madcapflare.netlify.app) wandelt komplette Flare-Projekte in AsciiDoc-Bücher oder Writerside-Hilfen um, mit Variablen, Snippets, Bedingungen und Targets. Asciidoctor prüft das Ergebnis.
+- **Migration nach AsciiDoc:** Mein [MadCap Converter](https://madcapflare.netlify.app) wandelt komplette Flare-Projekte und Word-DOCX in AsciiDoc-Bücher oder Writerside-Hilfen um, mit TOC, Variablen, Snippets, Bedingungen und Targets. Asciidoctor prüft das Ergebnis.
 - **Doku gegen Code prüfen:** Mit [manni](/me/blog/manni-blogbeitrag-v3.html) gleiche ich Sätze der Doku automatisch mit dem Quellcode ab, damit geänderte Standardwerte nicht unbemerkt veralten.
 - **Docs-as-Code im Alltag:** AsciiDoc, Markdown und Writerside, Prüfung mit Vale, Veröffentlichung mit Git und GitHub Actions, API-Doku mit OpenAPI.
 - **Doku für KI-Leser:** strukturierte Themen mit klaren Überschriften und Metadaten. Diese Website hat selbst eine [llms.txt](/llms.txt), die KI-Assistenten zu allen Seiten auf Deutsch und Englisch führt.
