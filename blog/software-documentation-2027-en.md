@@ -44,7 +44,7 @@ Don’t look for someone who only writes. Look for someone who understands docum
 
 ## What I already deliver today
 
-- **Migration to AsciiDoc:** My [MadCap Converter](https://madcapflare.netlify.app) turns complete Flare projects and Word DOCX files into AsciiDoc books or Writerside help, with TOC, variables, snippets, conditions and targets. Asciidoctor validates the result.
+- **Migration to AsciiDoc:** My [MadCap Converter](https://madcapflare.netlify.app) turns complete Flare projects and Word DOCX files into AsciiDoc books or Writerside help, with TOC, variables, snippets, conditions and targets. Asciidoctor validates the result. See how the [move from MadCap Flare to AsciiDoc](/flare-to-asciidoc/) works.
 - **Checking docs against code:** With [manni](/me/blog/manni-blog-post-en.html) I automatically compare sentences in the docs with the source code, so changed default values don’t go stale unnoticed.
 - **Docs-as-code every day:** AsciiDoc, Markdown and Writerside, checks with [Vale](https://vale.sh/), publishing with Git and GitHub Actions, API docs with OpenAPI.
 - **Docs for AI readers:** structured topics with clear headings and metadata. This website has its own [llms.txt](/llms.txt), which guides AI assistants to every page in English and German.
