@@ -51,6 +51,22 @@
 
 .site-nav nav a {
   padding-block: 12px;
+  white-space: nowrap;
+}
+
+/* Kurze Namen für die beiden Projektlinks, wo die langen nicht passen */
+.nav-short {
+  display: none;
+}
+
+@media (max-width: 58rem) {
+  .nav-long {
+    display: none;
+  }
+
+  .nav-short {
+    display: inline;
+  }
 }
 
 .site-nav nav a:is(:hover, [aria-current]) {
@@ -92,6 +108,12 @@
   .site-nav nav {
     flex-wrap: wrap;
     column-gap: clamp(12px, 4.4vw, 20px);
+  }
+}
+
+@media (max-width: 22rem) {
+  .site-nav nav {
+    column-gap: 8px;
   }
 }
 
