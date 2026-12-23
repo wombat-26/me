@@ -5,7 +5,7 @@
 [![Portfolio](https://img.shields.io/badge/Portfolio-Writing%20samples-1f3a68?style=for-the-badge)](https://quelltext-klartext.de/me/portfolio-page.html)
 [![Website](https://img.shields.io/badge/Website-quelltext--klartext.de-1f3a68?style=for-the-badge)](https://quelltext-klartext.de)
 
-CV, portfolio and blog of a senior technical writer with more than 12 years in software documentation.
+CV, portfolio and blog of a senior technical writer with more than 11 years in software documentation.
 Available at short notice for a permanent position.
 
 This repository is the `/me/` part of [quelltext-klartext.de](https://quelltext-klartext.de) (DE/EN).
