@@ -7,7 +7,7 @@ lang: en
 alternate_de: /me/blog/softwaredokumentation-2027.html
 published_on: "2026-12-20"
 published_text: "20 December 2026"
-modified_on: "2026-12-20"
+modified_on: "2026-12-23"
 topics: [software documentation, technical writer, AI, docs-as-code, AsciiDoc, MCP, EU Machinery Regulation, Cyber Resilience Act, migration, MadCap Flare]
 about: [software documentation, technical writing, docs-as-code]
 summary: "AI assistants read documentation on behalf of customers and pass on every error. AI writes faster but not more accurately, so fact checking matters more. Docs-as-code with AsciiDoc becomes the standard, and from 2027 the EU Machinery Regulation and the Cyber Resilience Act ask for maintained digital docs. Companies should hire technical writers who build documentation as a system: information architecture, docs-as-code, checking AI drafts and migrating out of legacy tools."
@@ -44,7 +44,7 @@ Don’t look for someone who only writes. Look for someone who understands docum
 
 ## What I already deliver today
 
-- **Migration to AsciiDoc:** My [MadCap Converter](https://madcapflare.netlify.app) turns complete Flare projects into AsciiDoc books or Writerside help, with variables, snippets, conditions and targets. Asciidoctor validates the result.
+- **Migration to AsciiDoc:** My [MadCap Converter](https://madcapflare.netlify.app) turns complete Flare projects and Word DOCX files into AsciiDoc books or Writerside help, with TOC, variables, snippets, conditions and targets. Asciidoctor validates the result.
 - **Checking docs against code:** With [manni](/me/blog/manni-blog-post-en.html) I automatically compare sentences in the docs with the source code, so changed default values don’t go stale unnoticed.
 - **Docs-as-code every day:** AsciiDoc, Markdown and Writerside, checks with Vale, publishing with Git and GitHub Actions, API docs with OpenAPI.
 - **Docs for AI readers:** structured topics with clear headings and metadata. This website has its own [llms.txt](/llms.txt), which guides AI assistants to every page in English and German.
