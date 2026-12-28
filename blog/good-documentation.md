@@ -33,6 +33,8 @@ So someone has to go and get that knowledge, and do it early. At censhare, I wor
 
 Just because AI can generate content doesn’t mean the content is accurate, reliable, or ready to publish. I use it myself for drafts, translations and style checks. But only a test shows whether a step really works that way in the product. And the person most likely to notice that something important is missing is someone who knows both the product and its users. Yet according to the [State of Docs Report 2026](https://www.stateofdocs.com/2026/ai-and-documentation-creation), only 44% of respondents have formal or informal AI guidelines.
 
+Tools can take over part of the checking: [manni](/me/blog/manni-blog-post-en.html), for example, reports when the line of code behind a sentence in the docs has changed. Why checking matters even more now that AI assistants read documentation too is the subject of [Your docs have a new reader](/me/blog/software-documentation-2027-en.html).
+
 Before anything is published, three questions help me:
 
 - **Is it true?** I have carried out the steps myself, or someone with expert knowledge has confirmed them.

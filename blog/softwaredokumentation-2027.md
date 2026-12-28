@@ -7,7 +7,7 @@ lang: de
 alternate_en: /me/blog/software-documentation-2027-en.html
 published_on: "2026-12-20"
 published_text: "20. Dezember 2026"
-modified_on: "2026-12-23"
+modified_on: "2026-12-28"
 topics: [Softwaredokumentation, Technical Writer, KI, Docs-as-Code, AsciiDoc, MCP, EU-Maschinenverordnung, Cyber Resilience Act, Migration, MadCap Flare]
 about: [Softwaredokumentation, Technical Writing, Docs-as-Code]
 summary: "KI-Assistenten lesen Dokumentation für Kunden mit und übernehmen jeden Fehler. KI schreibt schneller, aber nicht richtiger, deshalb wird Faktenprüfung wichtiger. Docs-as-Code mit AsciiDoc wird Standard, und ab 2027 verlangen EU-Maschinenverordnung und Cyber Resilience Act gepflegte digitale Doku. Unternehmen sollten Technical Writer suchen, die Doku als System bauen: Informationsarchitektur, Docs-as-Code, Prüfung von KI-Entwürfen und Migration aus Altsystemen."
@@ -39,7 +39,7 @@ Suchen Sie keine reine Schreibkraft. Suchen Sie jemanden, der Doku als komplexes
 
 - **Informationsarchitektur:** kurze, in sich geschlossene Themen, die Menschen und KI-Agenten gleich gut verstehen.
 - **Docs-as-Code:** AsciiDoc oder Markdown, Git, CI/CD und automatische Prüfungen.
-- **Prüfen statt nur Schreiben:** KI-Entwürfe gegen Code und Produkt abgleichen.
+- **Prüfen statt nur Schreiben:** KI-Entwürfe gegen Code und Produkt abgleichen. Warum [gute Dokumentation vor dem Schreiben beginnt](/me/blog/gute-dokumentation.html), beschreibe ich in einem eigenen Beitrag.
 - **Migration:** bestehende Inhalte aus Altsystemen übernehmen, ohne Variablen und Varianten zu verlieren.
 
 ## Was ich davon heute schon liefere

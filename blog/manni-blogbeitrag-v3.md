@@ -8,7 +8,7 @@ about_manni: true
 alternate_en: /me/blog/manni-blog-post-en.html
 published_on: "2026-09-14"
 published_text: "14. September 2026"
-modified_on: "2026-12-23"
+modified_on: "2026-12-28"
 topics: [manni, Docs-as-Code, Softwaredokumentation, Dokumentation testen, JSON Schema, axe-core, Barrierefreiheit, CI/CD]
 summary: "manni ist ein quelloffenes npm-Paket mit Kommandozeilenwerkzeugen für prüfbare Dokumentation. meta validiert Metadaten gegen JSON Schemas, cite bindet Sätze der Doku an Zeilen im Quellcode und meldet Änderungen, a11y prüft die Barrierefreiheit mit axe-core, key verwaltet den Schlüssel für vertrauliche Quellangaben. Das Toolkit ist noch jung und wächst schnell, der Einstieg gelingt am besten mit meta."
 ---
@@ -171,7 +171,7 @@ Für `cite` würde ich einen Piloten wählen, der beantwortbar ist: die zehn bis
 
 Der eigentliche Gewinn ist ohnehin kein Werkzeug, sondern eine Verschiebung der Beweislast. Bisher muss jemand feststellen, dass die Doku falsch ist. Mit diesen neuen Audit-Tools muss die Doku zeigen, dass sie inhaltlich noch stimmt.
 
-Warum das gerade jetzt zählt: KI-Assistenten lesen Ihre Doku mit und glauben jedem Satz, auch dem veralteten. Mehr dazu in [Was Unternehmen 2027 von Technical Writern brauchen](/me/blog/softwaredokumentation-2027.html).
+Warum das gerade jetzt zählt: KI-Assistenten lesen Ihre Doku mit und glauben jedem Satz, auch dem veralteten. Mehr dazu in [Was Unternehmen 2027 von Technical Writern brauchen](/me/blog/softwaredokumentation-2027.html). Was Werkzeuge nicht abnehmen, nämlich das Produkt zu verstehen und die richtigen Fragen zu stellen, beschreibe ich in [Gute Dokumentation beginnt vor dem Schreiben](/me/blog/gute-dokumentation.html).
 
 ---
 

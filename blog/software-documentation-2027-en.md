@@ -7,7 +7,7 @@ lang: en
 alternate_de: /me/blog/softwaredokumentation-2027.html
 published_on: "2026-12-20"
 published_text: "20 December 2026"
-modified_on: "2026-12-23"
+modified_on: "2026-12-28"
 topics: [software documentation, technical writer, AI, docs-as-code, AsciiDoc, MCP, EU Machinery Regulation, Cyber Resilience Act, migration, MadCap Flare]
 about: [software documentation, technical writing, docs-as-code]
 summary: "AI assistants read documentation on behalf of customers and pass on every error. AI writes faster but not more accurately, so fact checking matters more. Docs-as-code with AsciiDoc becomes the standard, and from 2027 the EU Machinery Regulation and the Cyber Resilience Act ask for maintained digital docs. Companies should hire technical writers who build documentation as a system: information architecture, docs-as-code, checking AI drafts and migrating out of legacy tools."
@@ -39,7 +39,7 @@ Don’t look for someone who only writes. Look for someone who understands docum
 
 - **Information architecture:** short, self-contained topics that people and AI agents understand equally well.
 - **Docs-as-code:** AsciiDoc or Markdown, Git, CI/CD and automated checks.
-- **Checking, not just writing:** comparing AI drafts against code and product.
+- **Checking, not just writing:** comparing AI drafts against code and product. I explain why [good documentation starts before the writing](/me/blog/good-documentation.html) in a separate post.
 - **Migration:** moving existing content out of legacy tools without losing variables and variants.
 
 ## What I already deliver today

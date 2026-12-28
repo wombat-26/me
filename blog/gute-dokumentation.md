@@ -33,6 +33,8 @@ Dieses Wissen muss also jemand abholen, und zwar früh. Bei censhare habe ich di
 
 Dass KI Inhalte erzeugen kann, heißt noch lange nicht, dass diese korrekt, verlässlich oder reif für die Veröffentlichung sind. Ich nutze sie selbst für Entwürfe, Übersetzungen und Stilprüfungen. Ob ein Schritt im Produkt wirklich so funktioniert, zeigt aber erst der Test. Und ob etwas Wichtiges fehlt, merkt am ehesten jemand, der Produkt und Nutzer kennt. Trotzdem haben laut [State of Docs Report 2026](https://www.stateofdocs.com/2026/ai-and-documentation-creation) nur 44 % der Befragten formelle oder informelle Regeln für den Einsatz von KI.
 
+Einen Teil der Prüfung können Werkzeuge übernehmen: [manni](/me/blog/manni-blogbeitrag-v3.html) meldet zum Beispiel, wenn sich die Codezeile hinter einem Satz der Doku geändert hat. Warum das Prüfen noch wichtiger wird, seit KI-Assistenten Dokumentation mitlesen, steht in [Ihre Doku hat einen neuen Leser](/me/blog/softwaredokumentation-2027.html).
+
 Vor jeder Veröffentlichung helfen mir drei Fragen:
 
 - **Stimmt es?** Ich habe die Schritte selbst ausgeführt, oder jemand mit Fachwissen hat sie bestätigt.

@@ -8,7 +8,7 @@ about_manni: true
 alternate_de: /me/blog/manni-blogbeitrag-v3.html
 published_on: "2026-09-14"
 published_text: "14 September 2026"
-modified_on: "2026-12-23"
+modified_on: "2026-12-28"
 topics: [manni, docs-as-code, software documentation, testing documentation, JSON Schema, axe-core, accessibility, CI/CD]
 summary: "manni is an open source npm package with command line tools for testable documentation. meta validates metadata against JSON Schemas, cite ties sentences in the docs to lines of source code and flags changes, a11y checks accessibility with axe-core, and key manages the key for confidential source references. The toolkit is still young and growing fast, and meta is the best place to start."
 ---
@@ -171,7 +171,7 @@ For `cite`, I'd pick a pilot with a clear answer: the ten to twenty statements t
 
 The real win isn't a tool anyway, it's a shift in the burden of proof. Until now, someone had to notice that the docs were wrong. With these new audit tools, the docs have to show that they're still right.
 
-Why this matters now: AI assistants read your docs too, and they believe every sentence, including the outdated ones. More on that in [What companies need from technical writers in 2027](/me/blog/software-documentation-2027-en.html).
+Why this matters now: AI assistants read your docs too, and they believe every sentence, including the outdated ones. More on that in [What companies need from technical writers in 2027](/me/blog/software-documentation-2027-en.html). What tools can’t do for you, understanding the product and asking the right questions, is the subject of [Good documentation starts before the writing](/me/blog/good-documentation.html).
 
 ---
 
