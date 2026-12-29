@@ -7,7 +7,7 @@ lang: de
 alternate_en: /me/blog/good-documentation.html
 published_on: "2026-12-28"
 published_text: "28. Dezember 2026"
-modified_on: "2026-12-28"
+modified_on: "2026-12-29"
 topics: [Softwaredokumentation, Technical Writer, Technische Redaktion, Produktverständnis, Zusammenarbeit, Review, KI]
 about: [Softwaredokumentation, Technical Writing, Qualitätssicherung]
 summary: "Wer ein Produkt dokumentiert, muss es zuerst verstehen. Studien zeigen, dass Experten Einsteiger falsch einschätzen und dass inhaltliche Mängel schwerer wiegen als solche in der Darstellung. Gute Dokumentation entsteht deshalb durch Ausprobieren, Nachfragen und Zusammenarbeit, und auch KI-Texte brauchen Menschen, die sie prüfen."
@@ -29,7 +29,7 @@ Technische Redakteure arbeiten nicht isoliert, oder sollten es zumindest nicht m
 
 Dieses Wissen muss also jemand abholen, und zwar früh. Bei censhare habe ich direkt mit den Scrum-Teams gearbeitet, bei Uptempo die Dokumentation für jedes Release mit Produktmanagern und Entwicklern geplant. Bei Lobster DATA habe ich Styleguide, Terminologiedatenbank und ein öffentliches Glossar aufgebaut, damit Dokumentation, Produkt und Support dieselben Begriffe verwenden.
 
-## Prüfen bleibt Menschensache
+## Auch KI-Texte muss jemand prüfen
 
 Dass KI Inhalte erzeugen kann, heißt noch lange nicht, dass diese korrekt, verlässlich oder reif für die Veröffentlichung sind. Ich nutze sie selbst für Entwürfe, Übersetzungen und Stilprüfungen. Ob ein Schritt im Produkt wirklich so funktioniert, zeigt aber erst der Test. Und ob etwas Wichtiges fehlt, merkt am ehesten jemand, der Produkt und Nutzer kennt. Trotzdem haben laut [State of Docs Report 2026](https://www.stateofdocs.com/2026/ai-and-documentation-creation) nur 44 % der Befragten formelle oder informelle Regeln für den Einsatz von KI.
 
